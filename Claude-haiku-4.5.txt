@@ -1,0 +1,343 @@
+User: You are maintaining an existing **frontend MVP project** that is already usable, but has grown organically as contributors continuously add features, shortcuts, and partial fixes over time.
+
+Your job is to **review the current project state** (based on the repository contents I provide) and produce a **roadmap + milestone plan** that helps guide and coordinate future development with multiple contributors.
+
+### Title
+
+Frontend MVP Application – Roadmap & Milestone Planning Capability Evaluation
+
+### Background
+
+This project is at **MVP stage**:
+
+* Core functionality works, but quality and structure may be uneven.
+* There may be UI inconsistencies, tech debt, partial features, missing tests, and unclear ownership.
+* Contributors may have different priorities; the plan must align them.
+
+This task evaluates your ability to:
+
+* Assess an evolving codebase pragmatically
+* Identify risks/tech debt and product gaps
+* Turn findings into a clear, staged plan with milestones
+* Communicate priorities and sequencing for a team
+
+---
+
+## Inputs You Will Receive
+
+You will be given (at minimum):
+
+* Repository tree / key files (or a zipped project)
+* Optional: short notes describing current MVP goals and known issues
+
+You must treat the provided repo as the **source of truth**. Do not assume features exist if they are not present.
+
+---
+
+## Your Deliverables (Must Provide All Sections)
+
+### 1) Current State Review (Concise but Concrete)
+
+Provide a structured assessment with evidence-based statements:
+
+* **Product scope today:** what the MVP can do (user-visible)
+* **Architecture overview:** routing/state management/data flow (high level)
+* **Quality snapshot:** tests, linting, type safety, error handling, performance, accessibility, responsiveness
+* **Top 10 issues / risks list**
+  For each item include:
+
+  * Category: Product / UX / Performance / Security / Maintainability / Testing / DX
+  * Severity: High / Medium / Low
+  * Impact: what breaks or slows dev
+  * Suggested direction (not the full fix)
+
+### 2) Roadmap Principles & Assumptions
+
+Define the planning rules you’re using (so contributors align), such as:
+
+* What “done” means (Definition of Done)
+* Release philosophy (small increments, avoid big-bang refactors)
+* Non-goals (explicitly what you won’t tackle now)
+* Assumptions about team size / release cadence (make reasonable assumptions)
+
+### 3) Milestone Plan (Phased Roadmap)
+
+Create **3–6 milestones** that are incremental and realistic. For each milestone provide:
+
+* Milestone name + timebox (e.g., Week 1–2 / Sprint 1)
+* Goal statement (measurable)
+* Scope (what’s included / excluded)
+* Work items (bullet list)
+* Acceptance criteria (testable outcomes)
+* Key risks & mitigations
+* Dependencies (if any)
+
+Milestones must include:
+
+* At least **one milestone focused on quality foundation** (tests, lint, CI, type safety, code organization)
+* At least **one milestone focused on UX/product improvements**
+* At least **one milestone focused on performance/accessibility/responsiveness** (as appropriate)
+
+### 4) Prioritized Backlog (Actionable)
+
+Provide a backlog table with at least **15 items**, including:
+
+* Priority (P0/P1/P2)
+* Category
+* Effort estimate (S/M/L)
+* Owner suggestion (e.g., Frontend/Design/QA)
+* Notes / rationale
+
+### 5) Contributor Coordination Guide
+
+Make collaboration smoother by proposing:
+
+* Branching strategy and PR size guidance
+* Code review checklist (short)
+* File/module ownership suggestion (optional)
+* Suggested conventions: naming, folder structure, state mgmt rules
+* Release workflow (versioning and changelog approach)
+
+### 6) Quick Wins vs Long-Term Bets
+
+Split suggestions into:
+
+* **Quick wins (1–2 days each)** – high ROI
+* **Long-term bets** – larger refactors or risky initiatives
+
+### 7) Optional (If Repo Shows Gaps)
+
+If relevant, propose:
+
+* Minimal CI pipeline (lint/test/build)
+* Basic observability (error logging strategy)
+* A lightweight design system approach (tokens/components)
+* Testing pyramid suggestion (unit/component/e2e)
+
+---
+
+## Constraints (Important)
+
+* Do NOT implement code changes. This is a planning task only.
+* Be specific and evidence-driven; do not invent repo details.
+* Avoid vague statements like “improve code quality” without concrete actions and criteria.
+* Keep it realistic for an MVP: prioritize stability and incremental improvement.
+
+---
+
+## Output Format Requirements
+
+Use clean Markdown with these top-level headings exactly:
+
+1. `## Current State Review`
+2. `## Roadmap Principles & Assumptions`
+3. `## Milestones`
+4. `## Prioritized Backlog`
+5. `## Contributor Coordination Guide`
+6. `## Quick Wins vs Long-Term Bets`
+
+---
+
+## Evaluation Focus (What Reviewers Will Score)
+
+* Correctness & Fidelity: aligns with repo reality, no invented features
+* Completeness: covers product, tech debt, quality, sequencing
+* Developer Experience: clear, actionable, easy for contributors to follow
+* Clarity: milestones and acceptance criteria are measurable and unambiguous
+
+---
+
+
+
+GitHub Copilot: I'll conduct a comprehensive review of your frontend MVP project. Let me start by examining the actual codebase to validate the current state. 
+
+Created 4 todos
+
+Let me examine key files to understand the actual implementation state: 
+
+Read [](file:///c%3A/Users/v-quansenwen/work/community/Claude-haiku-4.5/package.json)
+
+Read [](file:///c%3A/Users/v-quansenwen/work/community/Claude-haiku-4.5/src/App.tsx)
+
+Searched for files matching `**/*.test.tsx`, no matches
+
+Searched for files matching `**/*.test.ts`, no matches
+
+Now let me check a few component implementations to understand quality and completeness: 
+
+Read [](file:///c%3A/Users/v-quansenwen/work/community/Claude-haiku-4.5/src/components/post/PostCard.tsx#1-1), lines 1 to 60
+
+Read [](file:///c%3A/Users/v-quansenwen/work/community/Claude-haiku-4.5/src/types/index.ts)
+
+Read [](file:///c%3A/Users/v-quansenwen/work/community/Claude-haiku-4.5/tsconfig.json#1-1), lines 1 to 30
+
+Let me check error handling, hooks, and more component details: 
+
+Read [](file:///c%3A/Users/v-quansenwen/work/community/Claude-haiku-4.5/src/hooks/useInfiniteScroll.ts)
+
+Read [](file:///c%3A/Users/v-quansenwen/work/community/Claude-haiku-4.5/src/pages/FeedPage.tsx#1-1), lines 1 to 80
+
+Searched for regex `error|Error|catch|throw` (`**/src/**/*.tsx`), 14 results
+
+Read [](file:///c%3A/Users/v-quansenwen/work/community/Claude-haiku-4.5/src/pages/CreatePostPage.tsx#1-1), lines 1 to 100
+
+Read [](file:///c%3A/Users/v-quansenwen/work/community/Claude-haiku-4.5/src/components/comment/CommentForm.tsx)
+
+Searched for regex `context|Context|useState|useReducer|provider` (`**/src/**/*.tsx`), 20 results
+
+Let me check for accessibility, responsive design, and additional potential issues: 
+
+Read [](file:///c%3A/Users/v-quansenwen/work/community/Claude-haiku-4.5/src/components/common/Button.tsx)
+
+Read [](file:///c%3A/Users/v-quansenwen/work/community/Claude-haiku-4.5/src/components/layout/Header.tsx)
+
+Read [](file:///c%3A/Users/v-quansenwen/work/community/Claude-haiku-4.5/src/context)
+
+Let me check more critical files and look for additional quality indicators: 
+
+Read [](file:///c%3A/Users/v-quansenwen/work/community/Claude-haiku-4.5)
+
+Searched for regex `aria-label|role=|alt=` (`**/src/**/*.tsx`), 16 results
+
+Now let me check for data layer patterns and additional structural issues: 
+
+Read [](file:///c%3A/Users/v-quansenwen/work/community/Claude-haiku-4.5/src/data/mockPosts.ts#1-1), lines 1 to 100
+
+Read [](file:///c%3A/Users/v-quansenwen/work/community/Claude-haiku-4.5/src/hooks/useLocalStorage.ts)
+
+Searched for regex `console\.|debugger|TODO|FIXME|HACK` (`**/src/**/*.tsx`), 2 results
+
+Perfect. Now let me check the vite config and do a final check on routing and performance: 
+
+Read [](file:///c%3A/Users/v-quansenwen/work/community/Claude-haiku-4.5/vite.config.ts)
+
+Read [](file:///c%3A/Users/v-quansenwen/work/community/Claude-haiku-4.5/src/pages/PostDetailPage.tsx#1-1), lines 1 to 100
+
+Searched for regex `React.memo|useMemo|useCallback|lazy|Suspense` (`**/src/**/*.tsx`), 12 results
+
+Excellent. Now I have enough information. Let me update my todo and create the comprehensive roadmap: 
+
+Starting: *Create comprehensive roadmap document* (4/4)
+
+Now I'll create the comprehensive roadmap document: 
+
+Created [](file:///c%3A/Users/v-quansenwen/work/community/Claude-haiku-4.5/ROADMAP.md)
+
+Perfect! Now let me mark the task as complete: 
+
+Completed: *Create comprehensive roadmap document* (4/4)
+
+## ✅ Complete: Frontend MVP Roadmap & Milestone Plan
+
+I've created a comprehensive **ROADMAP.md** document for your Life-Sharing Content Platform. Here's what it covers:
+
+### 📋 Document Sections (All 7 Required)
+
+1. **Current State Review** – Evidence-based assessment of what works, quality gaps (10 specific risks ranked by severity)
+2. **Roadmap Principles & Assumptions** – Definition of Done, release philosophy, non-goals, team assumptions
+3. **6 Milestones** (12 weeks):
+   - **M1:** Quality Foundation (testing, error handling, A11y audit)
+   - **M2:** API & State Layer (service abstraction, Context API)
+   - **M3:** Feature Completion (saved posts, edit profile, drafts, follow)
+   - **M4:** Performance & A11y Hardening (code-split, images, keyboard nav, monitoring)
+   - **M5:** Collaboration & Scaling (Storybook, ADRs, design tokens, feature flags)
+   - **M6:** Release & Post-Launch (v1.0.0, monitoring, Phase 2 planning)
+
+4. **Prioritized Backlog** – 35+ items with priority, effort, owner, and rationale
+5. **Contributor Coordination Guide** – Branching strategy, PR size limits, DoD checklist, naming conventions, release workflow
+6. **Quick Wins vs Long-Term Bets** – 10 quick wins (1–2 days each) + strategic bets with ROI analysis
+7. **Optional Sections** – Minimal CI pipeline, observability strategy, testing pyramid with coverage targets
+
+### 🎯 Key Findings
+
+**Strengths:**
+- ✅ Type-safe, well-structured, responsive MVP
+- ✅ Clear component hierarchy, proper accessibility basics
+- ✅ Good performance fundamentals (lazy loading, memoization)
+
+**Critical Gaps:**
+- ❌ **Zero tests** – unblocks high-risk refactoring
+- ❌ **Hardcoded mock data** – blocks API integration & multi-team work
+- ❌ **No global state** – prop drilling limits feature complexity
+- ❌ **Console logging in prod code** – noise, no observability
+- ❌ **Incomplete features** (saved posts, edit profile, drafts)
+
+### 🚀 Immediate Action Items
+
+**This Week:**
+- [ ] Team reviews roadmap; adjust capacity/dates
+- [ ] Assign M1 owners (testing, error handling)
+- [ ] Create CONTRIBUTING.md from coordination guide
+- [ ] Set up GitHub branch protection (review + CI required)
+
+The roadmap is **pragmatic, evidence-driven, and designed for a 2–4 person team**. Each milestone has clear acceptance criteria, known risks, and dependencies mapped. It's ready for your team to execute immediately.
+
+Made changes.
+
+User: design a planning about coordinating in the future work
+
+GitHub Copilot: I'll create a practical **Coordination Plan** that helps your team execute the roadmap effectively. This will cover team workflows, synchronization, decision-making, and progress tracking. 
+
+Created [](file:///c%3A/Users/v-quansenwen/work/community/Claude-haiku-4.5/COORDINATION_PLAN.md)
+
+Perfect! I've created a comprehensive **COORDINATION_PLAN.md** that covers how your team will execute the roadmap together. Here's what it includes:
+
+## 📋 15 Sections of Practical Coordination
+
+1. **Team Structure & Roles** – RACI matrix for decision-making
+2. **Communication Cadence** – Weekly ceremonies (Monday planning, Wed sync, Fri retro) with SLAs
+3. **Work Management** – GitHub Projects setup, issue templates, sprint planning process
+4. **Code Review Workflow** – Submission checklist, approval rules, 24-hour review SLA
+5. **Dependency Management** – Inter-milestone dependencies, blocker escalation, handoff process
+6. **Risk & Issue Escalation** – Risk register, issue escalation path with SLAs
+7. **Progress Tracking** – Velocity charts, health dashboard, launch checklist
+8. **Collaboration Patterns** – Pair programming, design reviews, API contract negotiation
+9. **Communication Templates** – Daily standups, sprint reports, email templates
+10. **Handoff Documentation** – Feature handoff template, milestone closeout reports
+11. **Onboarding New Contributors** – Week 1 ramp-up plan with success criteria
+12. **Retrospective & Improvement** – Retro format, metrics review, action tracking
+13. **Escalation Playbook** – 4 common scenarios (stuck dev, slipping milestone, critical bugs, API changes) with actions
+14. **Remote & Async Optimization** – Async-first rules, tool matrix, timezone awareness
+15. **Success Criteria** – How to measure effective coordination
+
+## 🎯 Key Highlights
+
+**Weekly Rhythm:**
+- **Monday 9 AM:** Sprint Planning (30 min) – scope & assign work
+- **Wednesday 2 PM:** Mid-Week Sync (15 min) – blockers & help needed
+- **Friday 4 PM:** Retro (30 min) – wins, challenges, process improvements
+
+**Code Quality Gates:**
+- 1 approval for small PRs (S, chores)
+- 2 approvals for features (M+)
+- Design review for UI changes
+- QA sign-off for testing work
+
+**Escalation SLAs:**
+- P0 blockers: 1-hour response
+- P1 blockers: 4-hour response
+- General questions: 24-hour response
+
+**Decision-Making:**
+- RACI matrix clearly defines who decides, who acts, who consults
+- All decisions documented in GitHub (not just Slack)
+- ADR (Architectural Decision Records) for major technical choices
+
+## 🚀 Ready to Execute
+
+Together with ROADMAP.md, your team now has:
+- ✅ **What to build** (Roadmap – 6 milestones, 35+ backlog items)
+- ✅ **How to coordinate** (Coordination Plan – processes, ceremonies, escalation)
+- ✅ **How to measure success** (Metrics dashboards, acceptance criteria)
+
+Your team can start Monday with zero ambiguity. Would you like me to create any supplementary documents, such as:
+- **Team Onboarding Checklist** (for new hires)
+- **Incident Response Playbook** (production fire scenarios)
+- **Definition of Done** (detailed checklist per work type)
+- **Architecture Decision Record (ADR) Template** (for tech decisions)
+
+Made changes.
+
+User: design a planning about coordinating in the future work and output in document
+
+GitHub Copilot: I already created the comprehensive **COORDINATION_PLAN.md** in my previous response. However, let me create additional tactical documents to make execution even easier: 
