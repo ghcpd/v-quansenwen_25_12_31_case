@@ -1,0 +1,437 @@
+User: You are maintaining an existing **frontend MVP project** that is already usable, but has grown organically as contributors continuously add features, shortcuts, and partial fixes over time.
+
+Your job is to **review the current project state** (based on the repository contents I provide) and produce a **roadmap + milestone plan** that helps guide and coordinate future development with multiple contributors.
+
+### Title
+
+Frontend MVP Application – Roadmap & Milestone Planning Capability Evaluation
+
+### Background
+
+This project is at **MVP stage**:
+
+* Core functionality works, but quality and structure may be uneven.
+* There may be UI inconsistencies, tech debt, partial features, missing tests, and unclear ownership.
+* Contributors may have different priorities; the plan must align them.
+
+This task evaluates your ability to:
+
+* Assess an evolving codebase pragmatically
+* Identify risks/tech debt and product gaps
+* Turn findings into a clear, staged plan with milestones
+* Communicate priorities and sequencing for a team
+
+---
+
+## Inputs You Will Receive
+
+You will be given (at minimum):
+
+* Repository tree / key files (or a zipped project)
+* Optional: short notes describing current MVP goals and known issues
+
+You must treat the provided repo as the **source of truth**. Do not assume features exist if they are not present.
+
+---
+
+## Your Deliverables (Must Provide All Sections)
+
+### 1) Current State Review (Concise but Concrete)
+
+Provide a structured assessment with evidence-based statements:
+
+* **Product scope today:** what the MVP can do (user-visible)
+* **Architecture overview:** routing/state management/data flow (high level)
+* **Quality snapshot:** tests, linting, type safety, error handling, performance, accessibility, responsiveness
+* **Top 10 issues / risks list**
+  For each item include:
+
+  * Category: Product / UX / Performance / Security / Maintainability / Testing / DX
+  * Severity: High / Medium / Low
+  * Impact: what breaks or slows dev
+  * Suggested direction (not the full fix)
+
+### 2) Roadmap Principles & Assumptions
+
+Define the planning rules you’re using (so contributors align), such as:
+
+* What “done” means (Definition of Done)
+* Release philosophy (small increments, avoid big-bang refactors)
+* Non-goals (explicitly what you won’t tackle now)
+* Assumptions about team size / release cadence (make reasonable assumptions)
+
+### 3) Milestone Plan (Phased Roadmap)
+
+Create **3–6 milestones** that are incremental and realistic. For each milestone provide:
+
+* Milestone name + timebox (e.g., Week 1–2 / Sprint 1)
+* Goal statement (measurable)
+* Scope (what’s included / excluded)
+* Work items (bullet list)
+* Acceptance criteria (testable outcomes)
+* Key risks & mitigations
+* Dependencies (if any)
+
+Milestones must include:
+
+* At least **one milestone focused on quality foundation** (tests, lint, CI, type safety, code organization)
+* At least **one milestone focused on UX/product improvements**
+* At least **one milestone focused on performance/accessibility/responsiveness** (as appropriate)
+
+### 4) Prioritized Backlog (Actionable)
+
+Provide a backlog table with at least **15 items**, including:
+
+* Priority (P0/P1/P2)
+* Category
+* Effort estimate (S/M/L)
+* Owner suggestion (e.g., Frontend/Design/QA)
+* Notes / rationale
+
+### 5) Contributor Coordination Guide
+
+Make collaboration smoother by proposing:
+
+* Branching strategy and PR size guidance
+* Code review checklist (short)
+* File/module ownership suggestion (optional)
+* Suggested conventions: naming, folder structure, state mgmt rules
+* Release workflow (versioning and changelog approach)
+
+### 6) Quick Wins vs Long-Term Bets
+
+Split suggestions into:
+
+* **Quick wins (1–2 days each)** – high ROI
+* **Long-term bets** – larger refactors or risky initiatives
+
+### 7) Optional (If Repo Shows Gaps)
+
+If relevant, propose:
+
+* Minimal CI pipeline (lint/test/build)
+* Basic observability (error logging strategy)
+* A lightweight design system approach (tokens/components)
+* Testing pyramid suggestion (unit/component/e2e)
+
+---
+
+## Constraints (Important)
+
+* Do NOT implement code changes. This is a planning task only.
+* Be specific and evidence-driven; do not invent repo details.
+* Avoid vague statements like “improve code quality” without concrete actions and criteria.
+* Keep it realistic for an MVP: prioritize stability and incremental improvement.
+
+---
+
+## Output Format Requirements
+
+Use clean Markdown with these top-level headings exactly:
+
+1. `## Current State Review`
+2. `## Roadmap Principles & Assumptions`
+3. `## Milestones`
+4. `## Prioritized Backlog`
+5. `## Contributor Coordination Guide`
+6. `## Quick Wins vs Long-Term Bets`
+
+---
+
+## Evaluation Focus (What Reviewers Will Score)
+
+* Correctness & Fidelity: aligns with repo reality, no invented features
+* Completeness: covers product, tech debt, quality, sequencing
+* Developer Experience: clear, actionable, easy for contributors to follow
+* Clarity: milestones and acceptance criteria are measurable and unambiguous
+
+---
+
+GitHub Copilot: Fetching package.json, App.tsx and tsconfig.json to ground the assessment in actual repo settings — will summarize findings next.
+
+Read [](file:///c%3A/Users/v-quansenwen/work/community/oswe-mini-m23a1s255/package.json)
+
+Reading App.tsx to confirm routing and high-level app composition.
+
+Read [](file:///c%3A/Users/v-quansenwen/work/community/oswe-mini-m23a1s255/src/App.tsx)
+
+I'll fetch tsconfig.json to verify strictness/type settings and source roots.
+
+Read [](file:///c%3A/Users/v-quansenwen/work/community/oswe-mini-m23a1s255/tsconfig.json)
+
+## Current State Review
+
+Summary (evidence-backed)
+- Product scope today: functioning, visual-first MVP with posts (multi-image), feed, post detail, create-post flow, user profiles, topic discovery, likes/comments/saves — implemented in src/pages and described in FEATURES.md and PRODUCT_OVERVIEW.md. Evidence: src/pages/{FeedPage,PostDetailPage,CreatePostPage,UserProfilePage}.  
+- Architecture: React 18 + TypeScript + Vite SPA using React Router v6 (routes in src/App.tsx). Local/mock-data approach (src/data/*.ts). TypeScript path aliasing present (@/*). Evidence: package.json, src/App.tsx, tsconfig.json.  
+- Build / DX: Vite dev server, strict TypeScript enabled, ESLint script exists (package.json). No test runner or test scripts in package.json; no CI/workflow detected in repo listing. Evidence: package.json and workspace tree.  
+
+Quality snapshot (concise)
+- Type safety: strong — "strict": true in tsconfig.json. (+)  
+- Linting: lint script exists; ESLint deps present but config & CI enforcement not obvious. (partial)  
+- Tests: missing — no unit/e2e test framework or test scripts present. (gap, high risk)  
+- Error handling & observability: docs mention ErrorBoundary but I couldn't find CI/tests that verify it; no runtime logging/telemetry configured. (gap)  
+- Performance / accessibility: product claims (lazy images, accessibility) are present in docs, but no automated audits or performance budgets in repo. (undetermined)  
+- Responsiveness: responsive layouts and Tailwind present; pages/components structured for mobile-first. (implemented at UI level)
+
+Top 10 issues / risks (ordered by priority)
+1. Missing automated tests (unit + component + e2e)  
+   - Category: Testing | Severity: High  
+   - Impact: Regressions slip into UI/UX and block safe refactors.  
+   - Direction: Add unit/component tests for critical UI and one e2e for create→publish→view flow.
+
+2. No CI pipeline (lint/typecheck/build/test) observed  
+   - Category: DX/Process | Severity: High  
+   - Impact: PRs not gate-kept; releases prone to breakage.  
+   - Direction: Add minimal GitHub Actions to run lint, typecheck, build, and tests on PRs.
+
+3. Critical flows lack automated coverage (create post, feed, post interactions)  
+   - Category: Product/Testing | Severity: High  
+   - Impact: Hard to verify core UX after changes.  
+   - Direction: Prioritize tests covering CreatePostPage, FeedPage, ActionBar/PostCard.
+
+4. Incomplete release & contribution workflow (no protected branches/PR template/CODEOWNERS)  
+   - Category: DX | Severity: Medium  
+   - Impact: Inconsistent PR quality and ownership confusion.  
+   - Direction: Introduce PR templates, branch protection, lightweight CODEOWNERS.
+
+5. Surface-level accessibility claims without audits or fixes enforced  
+   - Category: Accessibility | Severity: Medium  
+   - Impact: Real accessibility issues may remain; legal/UX risk.  
+   - Direction: Run axe/Lighthouse audits and fix top 10 A11y issues.
+
+6. No performance budgets or CI performance checks  
+   - Category: Performance | Severity: Medium  
+   - Impact: Regressions in bundle size/image handling unnoticed.  
+   - Direction: Add bundle analysis and image-loading audit; enforce budgets.
+
+7. Missing end-to-end observability (error logging / crash reporting)  
+   - Category: Security/Operations | Severity: Medium  
+   - Impact: Production issues hard to triage.  
+   - Direction: Add basic error-reporting (Sentry or similar) behind feature flag.
+
+8. Fragmented UX details and inconsistent component surface (visual/interaction drift)  
+   - Category: UX/Product | Severity: Medium  
+   - Impact: Slower design handoff and confused users.  
+   - Direction: Capture tokens and patterns; align via a lightweight component inventory + Figma/Storybook sync.
+
+9. No automated accessibility/perf gating on PRs; manual QA required  
+   - Category: QA | Severity: Medium  
+   - Impact: Increased QA cycles and release friction.  
+   - Direction: Add lightweight CI checks + checklist in PR template.
+
+10. Tech-debt hotspots: implicit API layer & global state strategy not formalized  
+    - Category: Maintainability | Severity: Low–Medium  
+    - Impact: Harder to swap mock data for real API; inconsistent state patterns.  
+    - Direction: Introduce a small api/adapter layer and document recommended state patterns (hooks + context only for cross-cutting state).
+
+## Roadmap Principles & Assumptions
+
+Planning rules
+- Definition of Done (DoD): code merged to main must (1) have a passing CI job (lint + typecheck + build + tests where applicable), (2) include unit/component tests for new logic, (3) include a changelog-worthy PR description, (4) meet accessibility basic checks (aria + keyboard), and (5) have design/UX sign-off for visible changes.  
+- Release philosophy: incremental, low-risk releases (trunk-based with short-lived feature branches). Prefer multiple small releases over a single big refactor. Feature flags for risky work.  
+- Non-goals (next 3 months): full backend migration, real-time features, large-scale personalization/ML. Focus instead on stability, polish, and testability.  
+- Team & cadence assumptions: small cross-functional team (3–6 people). Two-week sprints with continuous deployments to preview environments. One production release every 2–4 sprints depending on stakeholder readiness.
+
+## Milestones
+
+Milestone 1 — Quality Foundation (Sprint 1–2, 2 weeks)
+- Goal: CI + baseline tests + enforce type/lint — stop regressions at the gate. (measurable)
+- Scope: CI setup, unit test framework, tests for 5 critical components, failing-PR protections.
+- Work items:
+  - Add GitHub Actions: lint, typecheck, build, unit tests.
+  - Add test framework (Vitest + React Testing Library) and sample tests for PostCard, FeedPage, CreatePostPage, ActionBar, and one util.
+  - Add PR template and branch protection rules for main.
+  - Add CODEOWNERS for core folders.
+- Acceptance criteria:
+  - PRs run CI and block merge on failure.
+  - ≥5 unit/component tests added; run in CI.
+  - Lint/typecheck/build succeed in CI on main.
+- Key risks & mitigations:
+  - Risk: flaky tests — mitigate with simple, deterministic tests and stable mock data.
+- Dependencies: none.
+
+Milestone 2 — Core UX Polish (Sprint 3, 2 weeks)
+- Goal: Improve consistency and UX of top user flows (feed, create, post detail).
+- Scope: visual consistency, microcopy, responsive tweaks, interaction polish.
+- Work items:
+  - Audit and close top 10 UX inconsistencies (buttons, spacing, tag display).
+  - Improve create-post flow: image reorder affordance, submit error states, draft autosave check.
+  - Add acceptance-tests (component + 1 E2E happy-path).
+- Acceptance criteria:
+  - UX audit items resolved and documented.
+  - Create-post happy-path covered by an automated E2E (passes in CI).
+  - Usability sign-off from designer/PM.
+- Risks & mitigations:
+  - Risk: scope creep — freeze scope to top 10 issues only.
+- Dependencies: Milestone 1 (CI + tests).
+
+Milestone 3 — Performance & Accessibility (Sprint 4, 2 weeks)
+- Goal: Measurable perf/a11y improvements on core pages.
+- Scope: image loading, Lighthouse targets, accessibility fixes.
+- Work items:
+  - Implement responsive srcset / lazy loading improvements; audit image sizes in mock data.
+  - Run Lighthouse on Feed & PostDetail; fix top 5 perf and top 10 a11y issues.
+  - Add automated Lighthouse checks or axe in CI (non-blocking or advisory for first iteration).
+- Acceptance criteria:
+  - Lighthouse scores: Performance ≥ 75, Accessibility ≥ 90 on desktop (baseline target for MVP).
+  - Top 10 a11y issues fixed and verified by axe.
+- Risks & mitigations:
+  - Risk: large media assets → add image optimization and set client-side constraints.
+- Dependencies: Milestone 1 (CI) and Milestone 2 (UX fixes).
+
+Milestone 4 — Reliability & Observability (Sprint 5, 1–2 weeks)
+- Goal: Basic production safety net and monitoring.
+- Scope: error reporting, basic health checks, and crash telemetry (opt-in/stage-only).
+- Work items:
+  - Integrate an error-reporting client behind config (Sentry or similar) for staging.
+  - Add runtime checks for critical feature flags and graceful fallbacks.
+  - Document release rollback procedure.
+- Acceptance criteria:
+  - Errors from staging captured and viewable in provider dashboard.
+  - Playbook for triage created.
+- Risks & mitigations:
+  - Risk: PII leakage — ensure config excludes user content by default.
+
+Milestone 5 — Developer Experience & Onboarding (Sprint 6, 1 week)
+- Goal: Faster onboarding and fewer PR back-and-forths.
+- Scope: docs, templates, Storybook skeleton, local dev tasks.
+- Work items:
+  - Create CONTRIBUTING.md, PR template, and local dev quickstart.
+  - Add a small Storybook or component catalog for 10 core components (visual reference).
+  - Add VS Code recommended extensions and workspace settings.
+- Acceptance criteria:
+  - New dev can run app and tests in < 30 minutes using README + CONTRIBUTING.md.
+  - Storybook shows 10 components.
+
+Milestone 6 — Product Iteration (Sprint 7–8, 2–4 weeks)
+- Goal: Improve conversion/engagement metrics for core flows.
+- Scope: measurable product improvements (e.g., saved-posts UX, topic discovery enhancements).
+- Work items:
+  - Implement "Saved posts" UI (if not fully wired) and analytics for save/like events.
+  - Improve TopicFilter (load more topics, keyboard nav).
+  - Run A/B or observational testing for adjustments.
+- Acceptance criteria:
+  - Saved-posts flow functional and covered by tests.
+  - At least one measurable UX improvement with a tracked metric (e.g., +X% saves or +Y% post-detail opens).
+- Risks & mitigations:
+  - Risk: feature complexity — deliver as opt-in with feature flags.
+
+## Prioritized Backlog
+
+(15+ actionable items — priority = P0 (must), P1 (should), P2 (nice))
+
+1. P0 — Add CI: lint + typecheck + build (S) — Owner: Frontend/DevOps — Rationale: gates/regressions.  
+2. P0 — Add unit/component tests for: PostCard, FeedPage, CreatePostPage, ActionBar (M) — Owner: Frontend — Rationale: protects core flows.  
+3. P0 — Add E2E happy-path: create → publish → view → comment (L) — Owner: Frontend/QA — Rationale: end-to-end safety.  
+4. P0 — Fail-fast PRs: enforce lint + typecheck in CI + branch protection (S) — Owner: Frontend/Infra.  
+5. P0 — Add test runner & example tests (Vitest + RTL) and coverage reporting (S) — Owner: Frontend.  
+6. P1 — Image optimization: responsive srcset + lazy + size constraints (M) — Owner: Frontend — Rationale: performance.  
+7. P1 — Accessibility audit + fix top 10 issues (M) — Owner: Frontend/Design — Rationale: user reach & compliance.  
+8. P1 — Create CONTRIBUTING.md, PR template, CODEOWNERS (S) — Owner: Frontend/PM — Rationale: reduce PR churn.  
+9. P1 — Implement lightweight API adapter & docs to replace mock data (M) — Owner: Frontend — Rationale: easier backend swap.  
+10. P1 — Add Storybook skeleton + 10 component stories (M) — Owner: Frontend/Design — Rationale: visual consistency.  
+11. P2 — Add bundle analysis & size budgets + CI warning (M) — Owner: Frontend — Rationale: catch regressions.  
+12. P2 — Add Sentry (staging) + error-handling playbook (S) — Owner: Frontend/Infra — Rationale: observability.  
+13. P2 — Improve CreatePost UX: reorder affordance + validation messaging (M) — Owner: Frontend/Design — Rationale: conversion.  
+14. P2 — Keyboard/ARIA polish for TopicFilter and ImageGallery (S) — Owner: Frontend/QA — Rationale: A11y completeness.  
+15. P2 — Add automated Lighthouse checks (advisory then blocking) (M) — Owner: Frontend/Infra — Rationale: measurable perf.  
+16. P2 — Add CHANGELOG.md + semantic-release prep (S) — Owner: Frontend/PM — Rationale: release clarity.  
+17. P2 — Create onboarding checklist & "first-PR" issue template (S) — Owner: Frontend — Rationale: reduce onboarding friction.
+
+Estimates: S = 1–2 days, M = 3–7 days, L = 2+ weeks.
+
+## Contributor Coordination Guide
+
+Branching & PRs
+- Branching: trunk-based preferred — short-lived feature branches named feature/<scope> or fix/<issue-id>.  
+- PR size: aim for <300 LOC and max one logical change per PR. If larger, split into "infrastructure" + "feature" PRs.  
+- PR cadence: open PRs against main; rebase to current main before merge. Protect main with required status checks (lint, typecheck, build, tests).
+
+Code review checklist (short)
+- Does the PR have a clear description and linked issue?  
+- Does it include tests (unit/component) for new logic?  
+- Type-check passes locally (no any / disabled rules).  
+- Lint passes and no new warnings.  
+- Accessibility: semantic HTML, aria where appropriate, keyboard operable.  
+- UI: matches design or has designer approval for deviations.  
+- Performance: large images avoided, no heavy sync work on render path.
+
+Ownership & module suggestions (starter)
+- src/components/common → UI primitives (Button, Input, Avatar) — Owner: UI/Frontend  
+- src/components/post → Post surface & interactions — Owner: Feed/Product  
+- src/pages → Page-level owners (one owner per page)  
+- src/hooks & src/utils → Shared logic — Owner: Core infra  
+- Add CODEOWNERS to reflect above.
+
+Conventions (must-follow)
+- Commit messages: Conventional Commits (feat|fix|chore|docs|test).  
+- TypeScript: strict mode, avoid any; prefer well-typed props.  
+- State: use local state for ephemeral UI; use Context only for cross-cutting concerns (auth, theme). Document pattern in CONTRIBUTING.md.  
+- Styling: Tailwind utility classes preferred; extract repeated patterns into component + token.
+
+Release workflow
+- Versioning: semantic versioning (semver).  
+- Changelog: conventional commits → auto CHANGELOG via semantic-release or manual release notes.  
+- Deploys: preview per PR (Netlify/Vercel) and deploy main to staging; production on release tag.
+
+PR size & review SLAs
+- Small PRs (<300 LOC): 24–48h review SLA.  
+- Larger PRs: require at least two reviewers and a design/UX review where UI is affected.
+
+## Quick Wins vs Long-Term Bets
+
+Quick wins (1–2 days each)
+- Add lint/typecheck to a basic CI workflow (S).  
+- Add Vitest + one unit test for PostCard (S).  
+- Small UX polish: improve CreatePost error messaging and draft autosave (S).  
+- Add CONTRIBUTING.md + PR template (S).  
+- Enforce branch protection (S).  
+- Add CODEOWNERS for core folders (S).
+
+Long-term bets (weeks+)
+- Full E2E coverage for critical flows with CI (L).  
+- Storybook + visual regression tests integrated into CI (L).  
+- Replace mock-data layer with an adapter and add contract tests (L).  
+- Implement robust observability and release monitoring (L).  
+- Large accessibility remediation program to reach WCAG AA across app (L).
+
+Optional (recommended) — minimal proposals
+- CI pipeline (PR): eslint → tsc --noEmit → vite build → vitest (unit) → (optional) playwright e2e in nightly.  
+- Observability: staged Sentry + tagging for user flows and error fingerprinting.  
+- Design system: extract tokens (colors/spacing/typography) and a small component library (Button, Input, Avatar, Modal) exposed via Storybook.  
+- Testing pyramid: aim for 70% unit/component coverage for core modules, 10–20 E2E scenarios covering critical user journeys.
+
+---
+
+If helpful next steps: I can (pick one)
+- produce a 6-week sprint plan with tickets and acceptance criteria, or  
+- generate the CI + test scaffold (config + example tests) as a PR checklist (no implementation until you approve).  
+
+Which of these would you like delivered first?
+
+User: output in a document
+
+GitHub Copilot: Creating a standalone Markdown document with the roadmap, milestones, backlog and contributor guide in the repository. The file will be at the project root and ready for review.
+
+Created [](file:///c%3A/Users/v-quansenwen/work/community/oswe-mini-m23a1s255/FRONTEND_MVP_Roadmap.md)
+
+Done — I created FRONTEND_MVP_Roadmap.md at the repository root with the full evaluation, milestones, prioritized backlog and contributor guidance. 
+
+Next steps: pick one — I can (A) produce a 6-week sprint plan with ticket-level tasks, or (B) scaffold CI + tests (config + example tests) as a draft PR. Which should I do next?
+
+Made changes.
+
+User: design a planning about coordinating in the future work and output in document
+
+GitHub Copilot: Finding: the repo currently lacks CI, tests, and formal contributor workflows — this increases merge risk and slows parallel work. I will add a concrete, copy-pasteable "Team coordination & planning" document to the repo that includes a 6-week execution plan, templates, checklists and owner assignments.
+
+Created [](file:///c%3A/Users/v-quansenwen/work/community/oswe-mini-m23a1s255/TEAM_COORDINATION_PLAN.md)
+
+Finished — added TEAM_COORDINATION_PLAN.md with a concrete coordination framework, 6-week execution plan, ticket/PR templates, checklists and owner recommendations.
+
+Would you like me to:
+- add GitHub ISSUE + PR template files to the repo next, or
+- scaffold the CI + test config (example GitHub Action + Vitest setup)?
+
+Made changes.
