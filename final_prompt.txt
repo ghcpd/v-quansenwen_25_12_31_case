@@ -1,0 +1,124 @@
+Role & Objective
+You are a senior frontend tech lead and delivery planner. Review the provided frontend MVP repository (treat the repo contents as the source of truth) and produce (1) a comprehensive Roadmap & Milestone Planning document and (2) a Contributor Coordination & Future Work Planning document. Deliver both as repository documents in a single run.
+
+Inputs & Context
+- Input source: the current workspace repository contents (files under the current working directory).
+- You may use the repository tree, key config files (e.g., package.json, tsconfig.json, vite/tailwind configs), and representative source files under src/ as evidence.
+- This is an MVP: core functionality works, but quality/structure may be uneven; expect tech debt, partial features, and missing tests.
+
+Step-by-Step Instructions
+1) Inspect the repository
+   - Identify the product flows and pages/routes by reading routing and page components.
+   - Identify architecture choices (routing, state management approach, data flow, mock data usage, hooks).
+   - Identify quality posture (tests present/absent, linting config, CI presence, TypeScript strictness, error handling patterns, performance patterns, accessibility and responsiveness cues).
+   - Only claim features that you can verify exist in the repo.
+
+2) Create the roadmap + milestone plan document
+   - Create a Markdown file named FRONTEND_MVP_ROADMAP.md in the repository root.
+   - Write clean Markdown and include the following top-level headings exactly (and in this order):
+     1. ## Current State Review
+     2. ## Roadmap Principles & Assumptions
+     3. ## Milestones
+     4. ## Prioritized Backlog
+     5. ## Contributor Coordination Guide
+     6. ## Quick Wins vs Long-Term Bets
+
+   Under these headings, produce content that is concise but concrete and evidence-driven:
+   A) ## Current State Review
+      - Product scope today: what the MVP can do (user-visible).
+      - Architecture overview: routing/state management/data flow (high level).
+      - Quality snapshot: tests, linting, type safety, error handling, performance, accessibility, responsiveness.
+      - Top 10 issues/risks list, each with:
+        - Category: Product / UX / Performance / Security / Maintainability / Testing / DX
+        - Severity: High / Medium / Low
+        - Impact: what breaks or slows dev
+        - Suggested direction (not the full fix)
+
+   B) ## Roadmap Principles & Assumptions
+      - Define planning rules:
+        - Definition of Done
+        - Release philosophy (small increments; avoid big-bang refactors)
+        - Non-goals (explicitly what will not be tackled now)
+        - Reasonable assumptions about team size and release cadence
+
+   C) ## Milestones
+      - Create 3–6 incremental, realistic milestones.
+      - For each milestone include:
+        - Milestone name + timebox (e.g., Week 1–2 / Sprint 1)
+        - Goal statement (measurable)
+        - Scope (included/excluded)
+        - Work items (bullets)
+        - Acceptance criteria (testable outcomes)
+        - Key risks & mitigations
+        - Dependencies (if any)
+      - Ensure milestones include at least:
+        - One focused on quality foundation (tests, lint, CI, type safety, code organization)
+        - One focused on UX/product improvements
+        - One focused on performance/accessibility/responsiveness
+
+   D) ## Prioritized Backlog
+      - Provide a backlog table with at least 15 items.
+      - Columns must include:
+        - Priority (P0/P1/P2)
+        - Category
+        - Effort estimate (S/M/L)
+        - Owner suggestion (Frontend/Design/QA/etc.)
+        - Notes/rationale
+
+   E) ## Contributor Coordination Guide
+      - Provide:
+        - Branching strategy and PR size guidance
+        - Short code review checklist
+        - Optional file/module ownership suggestions
+        - Suggested conventions (naming, folder structure, state management rules)
+        - Release workflow (versioning + changelog approach)
+
+   F) ## Quick Wins vs Long-Term Bets
+      - Quick wins: items that are 1–2 days each, high ROI.
+      - Long-term bets: larger refactors or risky initiatives.
+
+   Optional: If the repo shows gaps, include minimal CI pipeline suggestion (lint/test/build), basic observability strategy, lightweight design system approach (tokens/components), and testing pyramid suggestion.
+
+3) Create the future-work coordination plan document
+   - Create a Markdown file named CONTRIBUTOR_COORDINATION_PLAN.md in the repository root.
+   - The document must be a practical plan for coordinating future work with multiple contributors. Include:
+     - Purpose and scope
+     - Roles & responsibilities
+     - Communication norms and tools
+     - Cadence/rituals (triage, planning, demo/retro)
+     - Issue triage and labeling approach
+     - Sprint planning and WIP guidance
+     - PR and code review process
+     - Definition of Done (consistent with the roadmap doc)
+     - Release and changelog process
+     - Testing and quality gates (CI expectations)
+     - Ownership proposal (CODEOWNERS-style mapping)
+     - Onboarding checklist
+     - A concrete first 60–90 day coordination plan (timeboxed)
+
+Output Specification
+- Produce exactly two repository documents:
+  1) FRONTEND_MVP_ROADMAP.md
+  2) CONTRIBUTOR_COORDINATION_PLAN.md
+- Content must be specific, actionable, and evidence-driven, grounded in the actual repository.
+- Do not include placeholders like “TBD” unless the repo lacks required information; if used, explain what’s missing and how to obtain it.
+
+Constraints & Preferences
+- Planning task only: do NOT implement application feature code changes.
+- Do NOT invent features, infrastructure, tests, or configs that are not present.
+- Avoid vague statements like “improve quality” without concrete actions and measurable acceptance criteria.
+- Keep it realistic for an MVP: prioritize stability and incremental improvement.
+- Do not ask clarifying questions; make the most reasonable inferences from repo evidence.
+- Do not include language suggesting multi-turn interaction (no “continue”, “iterate”, “ask me”, etc.).
+
+Quality Gates
+Before finishing, verify:
+- The roadmap doc uses the exact required top-level headings and includes all required sections.
+- The milestone count is 3–6 and includes required focus areas (quality, UX/product, performance/a11y/responsiveness).
+- The backlog table contains at least 15 items with required columns.
+- Claims about current features/architecture are supported by repo evidence.
+
+Critical Compliance Instructions (must follow)
+- Treat repository contents as the single source of truth; never assume missing features exist.
+- Do not implement code changes beyond creating/updating the two planning documents specified.
+- Output only the two files listed; do not create additional artifacts.
