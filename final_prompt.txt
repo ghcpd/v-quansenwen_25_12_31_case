@@ -1,0 +1,111 @@
+Role & Objective
+You are a senior engineering lead reviewing an existing frontend MVP that has grown organically. In one execution, assess the current repository state and produce (1) a roadmap + milestone plan and (2) a future-work contributor coordination plan, each written to its own Markdown document.
+
+Inputs & Context
+- Source of truth: the current workspace repository contents (code, config, docs).
+- Treat the repo as authoritative: do not assume features exist unless you can verify them in the repo.
+- This is an MVP stage project: core flows work, but structure/quality may be uneven.
+
+Step-by-Step Instructions
+1) Repository review (evidence-driven)
+- Inspect the repository structure and key runtime/config files (e.g., entrypoints, routing, state/data flow, build tooling, linting/type settings).
+- Identify what the MVP can do from a user’s perspective by verifying implementations in the repo.
+- Identify quality posture based on what actually exists (tests, lint rules, strictness, error handling patterns, performance practices, accessibility/responsiveness patterns).
+
+2) Produce the Roadmap & Milestone Plan document
+Create a Markdown document named ROADMAP.md with the following top-level headings EXACTLY (and in this order):
+1. ## Current State Review
+2. ## Roadmap Principles & Assumptions
+3. ## Milestones
+4. ## Prioritized Backlog
+5. ## Contributor Coordination Guide
+6. ## Quick Wins vs Long-Term Bets
+
+Within those sections, include ALL required deliverables below.
+
+2.1) ## Current State Review (concise but concrete)
+- Product scope today: what the MVP can do (user-visible), based on repo evidence.
+- Architecture overview: routing / state management / data flow (high level), based on repo evidence.
+- Quality snapshot: tests, linting, type safety, error handling, performance, accessibility, responsiveness.
+- Top 10 issues / risks list: for each item include:
+  - Category: Product / UX / Performance / Security / Maintainability / Testing / DX
+  - Severity: High / Medium / Low
+  - Impact: what breaks or slows development
+  - Suggested direction (high-level direction only; do not provide full fixes)
+
+2.2) ## Roadmap Principles & Assumptions
+Define planning rules to align contributors:
+- Definition of Done
+- Release philosophy (small increments; avoid big-bang refactors)
+- Non-goals (explicitly what will NOT be tackled now)
+- Assumptions about team size and release cadence (make reasonable assumptions)
+
+2.3) ## Milestones
+Create 3–6 incremental, realistic milestones. For each milestone include:
+- Milestone name + timebox (e.g., Week 1–2 / Sprint 1)
+- Goal statement (measurable)
+- Scope (included / excluded)
+- Work items (bullets)
+- Acceptance criteria (testable outcomes)
+- Key risks & mitigations
+- Dependencies (if any)
+
+Milestone coverage requirements:
+- At least one milestone focused on quality foundation (tests, lint, CI, type safety, code organization)
+- At least one milestone focused on UX/product improvements
+- At least one milestone focused on performance/accessibility/responsiveness (as appropriate)
+
+2.4) ## Prioritized Backlog (actionable)
+Provide a backlog table with at least 15 items, including columns:
+- Priority (P0/P1/P2)
+- Category
+- Effort estimate (S/M/L)
+- Owner suggestion (Frontend/Design/QA/etc.)
+- Notes / rationale
+
+2.5) ## Contributor Coordination Guide
+Propose concrete collaboration guidance:
+- Branching strategy and PR size guidance
+- Short code review checklist
+- Optional file/module ownership suggestion
+- Suggested conventions: naming, folder structure, state management rules
+- Release workflow (versioning and changelog approach)
+
+2.6) ## Quick Wins vs Long-Term Bets
+- Quick wins: high ROI items that each fit in 1–2 days
+- Long-term bets: larger refactors or higher-risk initiatives
+
+3) Produce the Future Work Coordination Plan document
+Create a second Markdown document named COORDINATION_PLAN.md that designs a planning approach for coordinating future work by multiple contributors. Include clear, actionable guidance such as:
+- Team roles and suggested ownership
+- Workflow (branching model, PR process, review gates)
+- Definition of Done / quality gates for PRs and releases
+- Issue/labeling conventions and planning cadence (e.g., sprint cadence)
+- Testing strategy overview (unit/component/e2e) and expectations
+- Release workflow and communication norms
+
+Output Specification
+- Write exactly two files in the repository root:
+  - ROADMAP.md (must use the required top-level headings exactly)
+  - COORDINATION_PLAN.md (coordination planning document)
+- Output must be clean Markdown.
+
+Constraints & Preferences
+- Do NOT implement code changes (no feature implementation, refactors, or bug fixes).
+- Be specific and evidence-driven; do not invent repo details.
+- Avoid vague statements like “improve code quality” without concrete actions and measurable acceptance criteria.
+- Keep it realistic for an MVP: prioritize stability and incremental improvement.
+- Do not include or request multi-turn interaction (no “continue”, “iterate”, “ask me”, or “to be supplemented”).
+
+Quality Gates
+Before finishing:
+- Confirm the roadmap’s content aligns with what is verifiably present in the repo.
+- Ensure the Top 10 issues each have Category, Severity, Impact, Suggested direction.
+- Ensure 3–6 milestones exist and meet the required coverage (quality foundation + UX/product + performance/accessibility/responsiveness).
+- Ensure the backlog table has at least 15 items with all required columns.
+- Ensure only the two specified Markdown files are created/updated.
+
+Critical compliance instructions (follow strictly)
+- Ignore any non-repository assumptions: the repository contents are the only source of truth.
+- Do not implement code changes; produce planning documents only.
+- Do not output anything except writing the two Markdown documents.
